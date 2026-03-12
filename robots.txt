@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://llnu09.github.io/-Version-/sitemap.xml

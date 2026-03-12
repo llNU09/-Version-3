@@ -1,0 +1,482 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fa;
+    scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+    background: #000000;
+    color: rgb(244, 99, 225);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+}
+
+nav a {
+    color: rgb(244, 99, 225);
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* MOBILE MENU */
+.menu-toggle {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    nav {
+        display: none;
+        flex-direction: column;
+        background: #ff51ce;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 15px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+.section {
+    padding: 50px;
+    text-align: center;
+}
+
+img, video {
+    width: 50%;
+    max-width: 800px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 18px;
+    background: #ff00b3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: block;
+    cursor: pointer;
+   
+}
+
+button:hover {
+    background: #21867a;
+}
+
+.hotspot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+footer {
+    background: #000000;
+    color: rgb(244, 99, 225);
+    padding: 20px;
+    text-align: center;
+    
+}
+
+/* Zoom */
+.zoomed {
+    transform: scale(1.1);
+}
+.services-grid{
+display:grid;
+grid-template-columns: repeat(3, 1fr);
+gap:25px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 10px rgb(255, 0, 234);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+.package-container {
+  display: flex;          
+  flex-wrap: wrap;       
+  gap: 20px;              
+  justify-content: center; 
+  padding: 20px 0;        
+}
+
+.package {
+  background-color: #f7f7f7;
+  border-radius: 12px;
+  padding: 20px;
+  width: 250px;         
+  box-shadow: 0 4px 6px rgb(255, 0, 225);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.package:hover {
+  transform: translateY(-5px); 
+}
+.in{
+    padding: 60px;
+    width: 700px;
+}
+.contact-section {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgb(255, 0, 225);
+  text-align: center;
+}
+
+.contact-section h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.contact-section p {
+  margin-bottom: 20px;
+  color: #555555;
+}
+
+.contact-form label {
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.contact-form button {
+  padding: 12px 25px;
+  background-color: #f700ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #45a049;
+}
+/* زر الحجز */
+.book-button {
+  display: block;
+  width: 200px;
+  margin: 20px auto;
+  padding: 12px 20px;
+  background-color: #ff51ce;
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s;
+}
+
+.book-button:hover {
+  background-color: #ff51ce;
+  transform: scale(1.05);
+}
+
+/* نموذج الحجز */
+#bookingForm {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #080007;
+  border: 1px solid #ccc;
+   box-shadow: 0 4px 8px rgb(255, 0, 225);
+}
+
+#bookingForm h3 {
+  text-align: center;
+  color: #ff51ce;
+}
+
+#bookingForm label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+#bookingForm input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* زر إرسال الحجز */
+.submit-button {
+  background-color: #ff51ce;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 15px;
+  width: 100%;
+  transition: all 0.3s;
+}
+
+.submit-button:hover {
+  background-color: #ff51ce;
+  transform: scale(1.05);
+}
+body {
+ 
+  cursor: url('Dog Paw.png'), auto;
+  
+}
+.about-hero {
+  width: 100%;
+  height: 600px; 
+  background-image: url("do.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  
+  color: rgb(231, 231, 231);
+  text-align: center;
+}
+.about-hero h1{
+  font-size: 50px;
+  margin: 0;
+}
+
+.about-hero p{
+  font-size: 18px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121212; 
+    color: #e0e0e0;
+    scroll-behavior: smooth;
+    cursor: url('Dog Paw.png'), auto;
+}
+
+
+header, footer {
+    background-color: #000000; 
+    color: rgb(244, 99, 225); 
+}
+
+nav a {
+    color: rgb(244, 99, 225); 
+}
+
+
+.card, .package, .contact-section, #bookingForm {
+    background-color: #1e1e1e; 
+    color: #e0e0e0;
+    box-shadow: 0 4px 10px rgb(255, 0, 234);
+}
+
+button, .book-button, .submit-button {
+    background-color: #ff51ce; 
+    color: white;
+}
+
+
+img, video {
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.section p, .section h2, .section h3 {
+    color: #e0e0e0; 
+}
+
+/* hero section */
+.about-hero {
+    color: rgb(231, 231, 231);
+    background-color: #1a1a1a; 
+}
+.about-hero .about-t{
+margin-left:200px;
+}
+
+.about-hero .about-t2{
+margin-left:300px;
+}
+.about-hero .about-t3{
+margin-left:300px;
+}
+.icon{
+width:30px;
+vertical-align:middle;
+margin-right:5px;
+margin-top: auto;
+}
+.hero{
+position:relative;
+width:100%;
+}
+
+.hero-img{
+width:100%;
+height:450px;
+object-fit:cover;
+display:block;
+background-image: url(Hotle.jpg);
+background-repeat: no-repeat;
+justify-content: center;
+background-size: cover;
+flex-direction: column;
+background-position: center;
+}
+
+.hero-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+background:rgba(0,0,0,0.5);
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+/* الفوتر نفسه */
+footer{
+  background-color: black; /* لون خلفية الفوتر */
+  border-top: 3px solid white; /* خط علوي للفوتر */
+  padding: 20px;
+}
+
+.footer-container{
+  max-width: 1200px; /* حدود المحتوى */
+  margin: 0 auto; /* يظل في المنتصف */
+  display: flex;
+  align-items: center;
+  justify-content: center; /* النص يبقى في الوسط */
+  position: relative;
+}
+
+/* النص في الوسط */
+.footer-text{
+  text-align: center;
+  line-height: 1.5;
+  flex: 1; /* ياخذ أكبر مساحة ممكنة للنص */
+}
+
+/* الخريطة على اليمين */
+.map{
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-left: 20px; /* مسافة عن النص */
+}
+/* شريط المعلومات */
+.info-bar {
+  background-color: #000000; /* لون الشريط */
+  color: #efcccc;
+  text-align: center;
+  padding: 8px 10px;
+  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.info-bar p {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 20s linear infinite;
+  margin: 0;
+}
+
+.info-bar a.booking-btn {
+  text-decoration: underline;
+  color: #ff00fb;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+.logo img {
+  margin-top: -5px; 
+}
+.logo {
+  display: flex;
+  align-items: center; /* محاذاة رأسية للشعار والنص */
+  gap: 10px;           /* مسافة بين الصورة، النص، والزر */
+}
+
+.lang-btn {
+  margin-left: auto;   /* الزر على أقصى اليمين داخل الهيدر */
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.logo .icon {
+  transition: transform 0.3s ease; 
+}
+
+
+.logo .icon:hover {
+  transform: rotate(360deg);
+}

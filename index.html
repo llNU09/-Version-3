@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVING HOMES | خدمات فاخرة للكلاب</title>
+<meta name="description" content="Loving Homes Dog Hotel provides safe luxury dog boarding with grooming  and 24/7 veterinary care in Hong Kong.">
+<link rel="stylesheet" href="style.css">
+<style>
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  margin-left: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logoDog.png" alt="hotel" class="icon">
+    LOVING HOMES
+    <button class="lang-btn" onclick="changeLanguage()">🌐</button>
+  </div>
+
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="navLinks">
+    <a data-en="Home" data-ar="الرئيسية" href="index.html">Home</a>
+    <a data-en="About" data-ar="عنّا" href="about.html">About</a>
+    <a data-en="Services" data-ar="الخدمات" href="services.html">Services</a>
+   
+    <a data-en="Contact" data-ar="تواصل معنا" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="info-bar">
+  <p class="marquee-text">
+    <span class="lang" data-en="Special packages for long stays or dogs with special requirements are available." 
+          data-ar="تتوفر حزم مخصصة لإقامات طويلة للكلاب ذات المتطلبات الإضافية.">
+      Special packages for long stays or dogs with special requirements are available.
+    </span>
+    <a href="about.html#bookingForm" class="booking-btn" data-en="Book Now" data-ar="احجز الآن">Book Now</a>
+    <span class="lang" data-en="you must contact us or fill out the booking form" 
+          data-ar="يجب الاتصال بنا لاختيار الحزمة او تعبئة نموذج الحجز">
+      Customers should contact us to arrange any custom packages.
+    </span>
+  </p>
+</div>
+<div class="section">
+  <h1 data-en="Welcome to Loving Homes Hotels" data-ar="مرحبا بكم في فنادق LOVING HOMES">
+    Welcome to Loving Homes Hotels
+  </h1>
+
+  <p data-en="Experience luxury, comfort, and sustainable living at Loving Homes Hotels." 
+     data-ar="اختبروا الفخامة والراحة والحياة المستدامة في فنادق LOVING HOMES">
+    Experience luxury comfort and sustainable living at Loving Homes Hotels.
+  </p>
+
+  <div class="hero-img"></div>
+  <div class="hero"></div>
+</div>
+<!-- زر قراءة النصوص -->
+<button id="playBtn">🔊 Play</button>
+
+<button onclick="zoomIn()">🔍 Zoom In</button>
+<button onclick="zoomOut()">🔎 Zoom Out</button>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-text">
+      <p data-en="📍 Location: Hong Kong" data-ar="📍 الموقع: هونغ كونغ">
+        📍 Location: Hong Kong
+      </p>
+      <p data-en="© 2026 LOVING HOMES Hotels" data-ar="© 2026 فنادق LOVING HOMES">
+        © 2026 LOVING HOMES Hotels
+      </p>
+    </div>
+
+    <a href="https://www.google.com/maps/place/Hong+Kong" target="_blank">
+      <img src="map.jpg" class="map">
+    </a>
+  </div>
+</footer>
+
+<script>
+let language = "en"; 
+
+function changeLanguage() {
+  language = (language === "en") ? "ar" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

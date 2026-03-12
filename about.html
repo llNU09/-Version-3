@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+/* زر اللغة بدون خلفية */
+.lang-btn{
+    background:none;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    margin-left:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<img src="logoDog.png" alt="hotel" class="icon">
+<span data-en="ABOUT LOVING HOMES" data-ar="عن لوفينغ هومز">ABOUT LOVING HOMES</span>
+<button class="lang-btn" onclick="changeLanguage()">🌐</button>
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="navLinks">
+<a data-en="Home" data-ar="الرئيسية" href="index.html">Home</a>
+<a data-en="About" data-ar="من نحن" href="about.html">About</a>
+<a data-en="Services" data-ar="الخدمات" href="services.html">Services</a>
+<a data-en="Contact" data-ar="اتصل بنا" href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="about-hero">
+  <h1 data-en="About Us" data-ar="من نحن">About Us</h1>
+  <p data-en="Home • About" data-ar="الرئيسية • من نحن">Home • About</p>
+  <p class="about-t" id="aboutText" data-en="At Loving homes in Hong Kong we treat your dogs like family" data-ar="في لوفينغ هومز في هونغ كونغ نعامل كلابك كعائلة">
+    At Loving homes in Hong Kong we treat your dogs like family
+  </p>
+  <p class="about-t2" data-en="We provide a safe cozy and loving environment with personalized" data-ar="نوفر بيئة آمنة ودافئة ومحبة مع رعاية مخصصة">
+    We provide a safe cozy and loving environment with personalized 
+  </p>
+  <p class="about-t3" data-en="care and fun activities A second home your dog will love" data-ar="ورعاية وأنشطة ممتعة. منزل ثاني سيحبه كلبك.">
+    care and fun activities A second home your dog will love.
+  </p>
+</div>
+
+<div class="section">
+<button id="playBtn">🔊 Play</button>
+
+<button onclick="zoomIn()">🔍 Zoom In</button>
+<button onclick="zoomOut()">🔎 Zoom Out</button>
+
+</div>
+
+<!-- زر الحجز -->
+<button id="openBooking" class="book-button" data-en="Book Now" data-ar="احجز الآن">Book Now</button>
+
+<!-- نموذج الحجز  -->
+<div id="bookingForm">
+  <h3 data-en="Book Your Dog's Stay" data-ar="احجز إقامة كلبك">Book Your Dog's Stay</h3>
+  <form action="submit_booking.php" method="post">
+    <label for="name" data-en="Your Name:" data-ar="اسمك:">Your Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email" data-en="Email:" data-ar="البريد الإلكتروني:">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="dogName" data-en="Dog's Name:" data-ar="اسم الكلب:">Dog's Name:</label>
+    <input type="text" id="dogName" name="dogName" required>
+
+    <label for="dates" data-en="Stay Dates:" data-ar="تواريخ الإقامة:">Stay Dates:</label>
+    <input type="text" id="dates" name="dates" placeholder="e.g., 01/04/2026 - 05/04/2026" required>
+<label for="package" class="lang" data-en="Choose a Package (Optional):" data-ar="اختر حزمة (اختياري):">Choose a Package (Optional):</label>
+    <select id="package" name="package">
+      <option value="" data-en="-- None --" data-ar="-- لا شيء --">-- None --</option>
+      <option value="premium" data-en="Premium" data-ar="المميزة">Premium</option>
+      <option value="classic" data-en="Classic" data-ar="الكلاسيكية">Classic</option>
+      <option value="day" data-en="Day Stay" data-ar="البقاء يوم">Day Stay</option>
+    </select>
+    <button type="submit" class="submit-button" data-en="Submit Booking" data-ar="إرسال الحجز">Submit Booking</button>
+  </form>
+</div>
+
+<script>
+// toggle menu
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+let language = "en";
+function changeLanguage(){
+    let elements = document.querySelectorAll("[data-en]");
+    elements.forEach(function(el){
+        el.innerText = language === "en" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
+    });
+    language = language === "en" ? "ar" : "en";
+}
+
+
+const openBtn = document.getElementById('openBooking');
+const bookingForm = document.getElementById('bookingForm');
+bookingForm.style.display = "none"; // مخفي افتراضياً
+openBtn.addEventListener('click', () => {
+    bookingForm.style.display = "block";
+    openBtn.scrollIntoView({behavior: "smooth"});
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* زر اللغة بدون خلفية */
+.lang-btn{
+    background:none;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+/* حزم الخدمات */
+.package {
+    cursor: pointer;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.package:hover {
+    background-color: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<img src="logoDog.png" alt="hotel" class="icon">
+<span data-en="Our Services" data-ar="خدماتنا">Our Services</span>
+<button onclick="changeLanguage()" class="lang-btn">🌐</button>
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="navLinks">
+<a data-en="Home" data-ar="الرئيسية" href="index.html">Home</a>
+<a data-en="About" data-ar="من نحن" href="about.html">About</a>
+<a data-en="Services" data-ar="الخدمات" href="services.html">Services</a>
+<a data-en="Contact" data-ar="اتصل بنا" href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="section">
+<h2 data-en="Luxury Services" data-ar="الخدمات الفاخرة">Luxury Services</h2>
+<p id="serviceText" data-en="We offer spa treatments smart rooms gourmet dining and 24/7 premium guest service"
+data-ar="نقدم جلسات سبا غرف ذكية طعام فاخر وخدمة ضيوف مميزة على مدار الساعة">
+We offer spa treatments smart rooms gourmet dining and 24/7 premium guest service.
+</p>
+
+<button id="playBtn" onclick="speakEnglish(serviceText.innerText)">🔊 Play</button>
+<button onclick="zoomIn()">🔍 Zoom In</button>
+<button onclick="zoomOut()">🔎 Zoom Out</button>
+</div>
+
+<div class="section">
+<h2 data-en="Our Facilities" data-ar="مرافقنا">Our Facilities</h2>
+
+<div class="services-grid">
+
+<div class="card">    
+<img class="ser" src="spa.jpg" >     
+<h3 data-en="Grooming Salon & Spa" data-ar="صالون العناية والسبا">✂️ Grooming Salon & Spa</h3>
+<p data-en="Professional grooming and relaxing spa treatments for your dog."
+data-ar="خدمات عناية وسبا احترافية ومريحة لكلبك.">
+Professional grooming and relaxing spa treatments for your dog.
+</p>
+</div>
+
+<div class="card">
+<img class="room" src="room.jpg" > 
+<h3 data-en="Luxury Rooms" data-ar="غرف فاخرة">🏡 Luxury Rooms</h3>
+<p data-en="Rooms with underfloor heating/cooling and a TV for maximum comfort."
+data-ar="غرف مزودة بتدفئة وتبريد أرضي وتلفاز لراحة قصوى.">
+Rooms with underfloor heating/cooling and a TV for maximum comfort.
+</p>
+</div>
+
+<div class="card">
+<img class="Pick" src="pick up.jpg" >    
+<h3 data-en="Pick Up & Drop Off" data-ar="خدمة التوصيل">🚗 Pick Up & Drop Off</h3>
+<p data-en="We provide safe transportation to and from the hotel."
+data-ar="نوفر وسائل نقل آمنة من وإلى الفندق.">
+We provide safe transportation to and from the hotel.
+</p>
+</div>
+
+<div class="card">
+<img class="out" src="Outdoor.jpg" >  
+<h3 data-en="Outdoor Pastures" data-ar="المساحات الخارجية">🌳 Outdoor Pastures</h3>
+<p data-en="Large and secure outdoor areas where dogs can run and play."
+data-ar="مساحات خارجية واسعة وآمنة حيث يمكن للكلاب اللعب والجري.">
+Large and secure outdoor areas where dogs can run and play.
+</p>
+</div>
+
+<div class="card">
+<img class="care" src="Veterinary Care.jpg" >      
+<h3 data-en="24/7 Veterinary Care" data-ar="رعاية بيطرية 24 ساعة">🏥 24/7 Veterinary Care</h3>
+<p data-en="Professional veterinary support available at any time."
+data-ar="دعم بيطري احترافي متوفر في أي وقت.">
+Professional veterinary support available at any time.
+</p>
+</div>
+
+<div class="card">
+<img class="pet" src="Monitoring.jpg" >       
+<h3 data-en="Pet Monitoring" data-ar="مراقبة الحيوانات الأليفة">📷 Pet Monitoring</h3>
+<p data-en="Daily updates and photos so owners can stay connected."
+data-ar="تحديثات وصور يومية ليبقى الملاك على اتصال دائم.">
+Daily updates and photos so owners can stay connected.
+</p>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2 data-en="Our Packages" data-ar="باقة خدماتنا">Our Packages</h2>
+
+<div class="package-container">
+
+<div class="package" onclick="showAdvice('premium')">
+<h3 data-en="Premium" data-ar="الممتاز">Premium</h3>
+<p data-en="4 walks / activities daily" data-ar="4 جولات / أنشطة يومياً">4 walks / activities daily</p>
+<p data-en="Private grass area" data-ar="منطقة عشب خاصة">Private grass area</p>
+<p data-en="Daily photos" data-ar="صور يومية">Daily photos</p>
+<p data-en="Treat rewards" data-ar="مكافآت">Treat rewards</p>
+</div>
+
+<div class="package" onclick="showAdvice('classic')">
+<h3 data-en="Classic" data-ar="الكلاسيكي">Classic</h3>
+<p data-en="3 walks / activities daily" data-ar="3 جولات / أنشطة يومياً">3 walks / activities daily</p>
+<p data-en="Indoor play barn" data-ar="صالة ألعاب داخلية">Indoor play barn</p>
+<p data-en="Relaxation area" data-ar="منطقة استرخاء">Relaxation area</p>
+<p data-en="Grooming session" data-ar="جلسة عناية">Grooming session</p>
+</div>
+
+<div class="package" onclick="showAdvice('day')">
+<h3 data-en="Day Stay" data-ar="اليومي">Day Stay</h3>
+<p data-en="2 walks daily" data-ar="جولتان يومياً">2 walks daily</p>
+<p data-en="Outdoor play area" data-ar="منطقة لعب خارجية">Outdoor play area</p>
+<p data-en="Agility course" data-ar="مسار رشاقة">Agility course</p>
+<p data-en="Sand digging pit" data-ar="حفرة رملية">Sand digging pit</p>
+</div>
+
+</div>
+
+<button id="openBooking" class="book-button" data-en="Book Now" data-ar="احجز الآن">Book Now</button>
+
+<!-- نموذج الحجز -->
+<div id="bookingForm">
+  <h3 class="lang" data-en="Book Your Dog's Stay" data-ar="احجز إقامة كلبك">Book Your Dog's Stay</h3>
+  <form action="submit_booking.php" method="post">
+    <label for="name" class="lang" data-en="Your Name:" data-ar="اسمك:">Your Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email" class="lang" data-en="Email:" data-ar="البريد الإلكتروني:">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="dogName" class="lang" data-en="Dog's Name:" data-ar="اسم الكلب:">Dog's Name:</label>
+    <input type="text" id="dogName" name="dogName" required>
+
+    <label for="dates" class="lang" data-en="Stay Dates:" data-ar="تواريخ الإقامة:">Stay Dates:</label>
+    <input type="text" id="dates" name="dates" placeholder="e.g., 01/04/2026 - 05/04/2026" required>
+
+    <label for="package" class="lang" data-en="Choose a Package (Optional):" data-ar="اختر حزمة (اختياري):">Choose a Package (Optional):</label>
+    <select id="package" name="package">
+      <option value="" data-en="-- None --" data-ar="-- لا شيء --">-- None --</option>
+      <option value="premium" data-en="Premium" data-ar="المميزة">Premium</option>
+      <option value="classic" data-en="Classic" data-ar="الكلاسيكية">Classic</option>
+      <option value="day" data-en="Day Stay" data-ar="البقاء يوم">Day Stay</option>
+    </select>
+
+    <button type="submit" class="submit-button lang" data-en="Submit Booking" data-ar="إرسال الحجز">Submit Booking</button>
+  </form>
+</div>
+
+<script>
+// اللغة الافتراضية
+let language = "en";
+
+// تغيير اللغة
+function changeLanguage(){
+    let elements = document.querySelectorAll("[data-en]");
+    elements.forEach(function(el){
+        el.innerText = language === "en" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
+    });
+    language = language === "en" ? "ar" : "en";
+}
+
+// نصائح الحزم
+function showAdvice(type){
+    let text = "";
+    if(type === "premium"){
+        text = language === "en" ? 
+        "Advice:\nIf your dog is very active, loves running, or stays for several days, the Premium package is a good choice because it includes more walks, private space, and daily updates." :
+        "نصيحة:\nإذا كان كلبك نشيط جداً، يحب الركض، أو سيبقى عدة أيام، فإن الحزمة المميزة خيار جيد لأنها تتضمن جولات أكثر، مساحة خاصة، وتحديثات يومية.";
+    } else if(type === "classic"){
+        text = language === "en" ? 
+        "Advice:\nIf your dog is calm and needs balanced care with play, rest, and grooming, the Classic package is a suitable option." :
+        "نصيحة:\nإذا كان كلبك هادئ ويحتاج رعاية متوازنة من لعب، استراحة، وعناية، فإن الحزمة الكلاسيكية خيار مناسب.";
+    } else if(type === "day"){
+        text = language === "en" ? 
+        "Advice:\nIf your dog is staying only for a few hours or one day and just needs exercise and outdoor play, the Day Stay package is ideal." :
+        "نصيحة:\nإذا كان كلبك سيبقى لبضع ساعات أو يوم واحد فقط ويحتاج للتمارين واللعب الخارجي، فإن حزمة البقاء اليومي مثالية.";
+    }
+    alert(text);
+}
+
+// فتح نموذج الحجز
+const openBtn = document.getElementById('openBooking');
+const bookingForm = document.getElementById('bookingForm');
+bookingForm.style.display = "none";
+openBtn.addEventListener('click', () => {
+    bookingForm.style.display = "block";
+    openBtn.scrollIntoView({behavior: "smooth"});
+});
+
+// toggle menu
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+// صوت انجليزي
+function speakEnglish(text){
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
